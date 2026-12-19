@@ -1,9 +1,11 @@
 package com.example.engine
 
+import java.math.BigDecimal
+
 sealed interface Token
 
 data class NumberToken(
-    val value: Double
+    val value: BigDecimal
 ) : Token
 
 data class OperatorToken(

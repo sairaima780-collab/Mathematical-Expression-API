@@ -32,4 +32,8 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
+
+}
+tasks.test {
+    useJUnitPlatform()
 }

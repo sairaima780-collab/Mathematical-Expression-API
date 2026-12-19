@@ -1,9 +1,11 @@
 package com.example.engine
 
+import java.math.BigDecimal
+
 sealed interface Expr
 
 data class NumberExpr(
-    val value: Double
+    val value: BigDecimal
 ) : Expr
 
 data class BinaryExpr(
