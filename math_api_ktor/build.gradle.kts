@@ -29,7 +29,8 @@ dependencies {
     implementation(ktorLibs.server.swagger)
     implementation(libs.flaxoos.ktor.server.rateLimiting)
     implementation(libs.logback.classic)
-
+    implementation("io.ktor:ktor-server-body-limit:3.6.1")
+    implementation("io.ktor:ktor-server-call-id:3.6.1")
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
 
