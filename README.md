@@ -16,7 +16,8 @@ The `math_api_ktor/` directory contains the Kotlin + Ktor implementation.
 
 ```text
 Mathematical-Expression-API/
-├── math_api_ktor/   # Kotlin + Ktor API and mathematical engine
+├── math_api_ktor/
+├── core-implementation/   # Kotlin + Ktor API and mathematical engine
 └── README.md        # Project overview
 ```
 
