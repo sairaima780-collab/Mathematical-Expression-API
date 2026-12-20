@@ -12,6 +12,7 @@ import java.util.UUID
 import io.ktor.server.plugins.calllogging.*
 import io.ktor.server.request.*
 import org.slf4j.event.Level
+import io.ktor.server.plugins.defaultheaders.*
 
 fun Application.configureHttp() {
     //With request IDs, we can identify an individual request across:
@@ -51,15 +52,33 @@ fun Application.configureHttp() {
                     "Duration: ${duration}ms"
         }
     }
-
     install(CORS) {
+        // Allow only our local frontend
+        allowHost("localhost:5500", schemes = listOf("http"))
+        allowHost("127.0.0.1:5500", schemes = listOf("http"))
+
+        // Our API supports GET and POST
+        allowMethod(HttpMethod.Get)
+        allowMethod(HttpMethod.Post)
         allowMethod(HttpMethod.Options)
-        allowMethod(HttpMethod.Put)
-        allowMethod(HttpMethod.Delete)
-        allowMethod(HttpMethod.Patch)
-        allowHeader(HttpHeaders.Authorization)
-        allowHeader("MyCustomHeader")
-        anyHost() // @TODO: Don't do this in production if possible. Try to limit it.
+
+        // Allow JSON requests
+        allowHeader(HttpHeaders.ContentType)
+        allowHeader(HttpHeaders.Accept)
+
+        // Let frontend JavaScript read these response headers
+        exposeHeader("X-Request-ID")
+        exposeHeader("X-RateLimit-Limit")
+        exposeHeader("X-RateLimit-Remaining")
+        exposeHeader("X-RateLimit-Reset")
+        exposeHeader("Retry-After")
+
+        maxAgeInSeconds = 3600
+    }
+    install(DefaultHeaders) {
+        header("X-Content-Type-Options", "nosniff")
+        header("X-Frame-Options", "DENY")
+        header("Referrer-Policy", "no-referrer")
     }
 
     routing {

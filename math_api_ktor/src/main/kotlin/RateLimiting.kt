@@ -1,20 +1,24 @@
+
 package com.example
 
-import io.github.flaxoos.ktor.server.plugins.ratelimiter.*
-import io.github.flaxoos.ktor.server.plugins.ratelimiter.implementations.*
 import io.ktor.server.application.*
-import io.ktor.server.routing.*
+import io.ktor.server.plugins.origin
+import io.ktor.server.plugins.ratelimit.*
 import kotlin.time.Duration.Companion.seconds
+import io.ktor.server.request.*
 
 fun Application.configureRateLimiting() {
-    routing {
-        route("/") {
-            install(RateLimiting) {
-                rateLimiter {
-                    type = TokenBucket::class
-                    capacity = 100
-                    rate = 10.seconds
-                }
+
+    install(RateLimit) {
+
+        global {
+            rateLimiter(
+                limit = 30,
+                refillPeriod = 60.seconds
+            )
+            //requestKey as the identifier used to decide which rate-limit bucket a request belongs to.
+            requestKey { call ->
+                call.request.origin.remoteHost
             }
         }
     }

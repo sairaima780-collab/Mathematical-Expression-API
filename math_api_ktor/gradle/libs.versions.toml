@@ -1,10 +1,9 @@
 [versions]
-flaxoos = "2.3.0"
+
 kotlin = "2.4.20"
 logback = "1.6.3"
 
 [libraries]
-flaxoos-ktor-server-rateLimiting = { module = "io.github.flaxoos:ktor-server-rate-limiting", version.ref = "flaxoos" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 
 [plugins]
