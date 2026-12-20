@@ -11,6 +11,8 @@ import io.ktor.server.plugins.bodylimit.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import com.example.dto.ErrorResponse
+import io.ktor.server.plugins.callid.callId
 
 private const val MAX_EXPRESSION_LENGTH = 250
 fun Route.evaluationRoutes() {
@@ -33,7 +35,7 @@ fun Route.evaluationRoutes() {
                         ?.trim()
                         ?.equals("application/json", ignoreCase = true) != true
                 ) {
-                    call.respond(
+                    call.respondApiError(
                         HttpStatusCode.UnsupportedMediaType,
                         "Content-Type must be application/json"
                     )
@@ -43,14 +45,16 @@ fun Route.evaluationRoutes() {
 
                 // HTTP validation: reject empty or whitespace-only expressions
                 if (request.expression.isBlank()) {
-                    call.respond(
+                    // Empty expression
+                    call.respondApiError(
                         HttpStatusCode.BadRequest,
                         "Expression cannot be empty or blank"
                     )
                     return@post
                 }
                 if (request.expression.length > MAX_EXPRESSION_LENGTH) {
-                    call.respond(
+                    // Expression exceeds maximum length
+                    call.respondApiError(
                         HttpStatusCode.BadRequest,
                         "Expression exceeds maximum length of 250 characters"
                     )
@@ -74,7 +78,8 @@ fun Route.evaluationRoutes() {
                 val expressions = call.request.queryParameters.getAll("expression")
 
                 if (expressions == null || expressions.size != 1) {
-                    call.respond(
+                    // Missing or duplicate expression parameter
+                    call.respondApiError(
                         HttpStatusCode.BadRequest,
                         "Exactly one expression parameter is required"
                     )
@@ -85,14 +90,16 @@ fun Route.evaluationRoutes() {
 
                 // HTTP validation: reject missing or blank query parameters
                 if (expression.isNullOrBlank()) {
-                    call.respond(
+                    // Empty expression
+                    call.respondApiError(
                         HttpStatusCode.BadRequest,
                         "Expression query parameter is required"
                     )
                     return@get
                 }
                 if (expression.length > MAX_EXPRESSION_LENGTH) {
-                    call.respond(
+                    // Expression exceeds maximum length
+                    call.respondApiError(
                         HttpStatusCode.BadRequest,
                         "Expression exceeds maximum length of 250 characters"
                     )
@@ -110,6 +117,18 @@ fun Route.evaluationRoutes() {
             }
         }
     }
+}
+private suspend fun ApplicationCall.respondApiError(
+    status: HttpStatusCode,
+    message: String
+) {
+    respond(
+        status = status,
+        message = ErrorResponse(
+            message = message,
+            requestId = callId ?: "unknown"
+        )
+    )
 }
 
 
