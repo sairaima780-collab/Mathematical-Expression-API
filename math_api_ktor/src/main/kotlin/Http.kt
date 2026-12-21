@@ -56,7 +56,10 @@ fun Application.configureHttp() {
         // Allow only our local frontend
         allowHost("localhost:5500", schemes = listOf("http"))
         allowHost("127.0.0.1:5500", schemes = listOf("http"))
-
+        allowHost(
+            "frontend-sandy-six-27dp58uic0.vercel.app",
+            schemes = listOf("https")
+        )
         // Our API supports GET and POST
         allowMethod(HttpMethod.Get)
         allowMethod(HttpMethod.Post)
