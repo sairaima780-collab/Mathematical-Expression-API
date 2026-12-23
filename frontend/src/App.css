@@ -580,71 +580,68 @@ body {
 /* =========================================
    ERROR
    ========================================= */
+  .error-message {
+      display: flex;
+      align-items: center;
 
-.error-message {
-  display: flex;
-  align-items: center;
+      gap: 10px;
 
-  gap: 10px;
+      margin-bottom: 18px;
 
-  margin-bottom: 18px;
+      padding: 12px 14px;
 
-  padding: 12px 14px;
+      border-radius: 12px;
 
-  border-radius: 12px;
+      /* Light red error background */
+      background: rgba(255, 100, 100, 0.16);
 
-  background:
-          rgba(40, 40, 40, 0.72);
+      /* Red-tinted border */
+      border: 1px solid rgba(255, 120, 120, 0.40);
 
-  border:
-          1px solid
-          rgba(140, 140, 140, 0.20);
+      /* Soft red/white text */
+      color: #ffd0d0;
 
-  color: #c5c5c5;
+      font-size: 13px;
 
-  font-size: 13px;
+      box-shadow:
+              inset 0 2px 5px
+              rgba(255, 120, 120, 0.08),
 
-  box-shadow:
+              0 4px 10px
+              rgba(0, 0, 0, 0.22);
+  }
 
-          inset 0 2px 5px
-          rgba(0, 0, 0, 0.30),
+  .error-message span {
+      width: 22px;
+      height: 22px;
 
-          0 4px 10px
-          rgba(0, 0, 0, 0.22);
-}
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-.error-message span {
-  width: 22px;
-  height: 22px;
+      flex-shrink: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+      border-radius: 50%;
 
-  flex-shrink: 0;
+      /* Red warning icon */
+      background:
+              linear-gradient(
+                      145deg,
+                      #e87575,
+                      #b94d4d
+              );
 
-  border-radius: 50%;
+      color: #ffffff;
 
-  background:
-          linear-gradient(
-                  145deg,
-                  #4a4a4a,
-                  #2c2c2c
-          );
+      font-weight: 700;
 
-  color: #dddddd;
+      box-shadow:
+              inset 0 2px 3px
+              rgba(255, 255, 255, 0.18),
 
-  font-weight: 700;
-
-  box-shadow:
-
-          inset 0 2px 3px
-          rgba(255, 255, 255, 0.08),
-
-          inset 0 -3px 4px
-          rgba(0, 0, 0, 0.40);
-}
-
+              inset 0 -3px 4px
+              rgba(80, 0, 0, 0.30);
+  }
 
 /* =========================================
    KEYPAD
